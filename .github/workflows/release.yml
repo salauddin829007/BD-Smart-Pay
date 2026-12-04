@@ -39,7 +39,7 @@ jobs:
       - name: Prepare admin web files
         run: |
           mkdir -p admin/www
-          cp docs/index.html admin/www/index.html
+          cp docs/admin-index.html admin/www/index.html
 
       - name: Install dependencies
         working-directory: admin
