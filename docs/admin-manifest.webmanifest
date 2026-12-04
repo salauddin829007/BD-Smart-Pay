@@ -1,0 +1,30 @@
+{
+ "name": "BD Smart Pay Admin",
+ "short_name": "BD Admin",
+ "start_url": "./admin-index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#101f3c",
+ "icons": [
+  {
+   "src": "admin-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "admin-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "admin-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./admin-index.html"
+}
