@@ -2,25 +2,87 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BD Smart Pay Admin</title><link rel="icon" href="logo.png">
 <style>
-*{box-sizing:border-box;margin:0}body{font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:#f6f1ff;color:#1f1235}
-button{font:inherit;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:#5921da;color:#fff;font-weight:600}
-button.g{background:#e9e0fb;color:#5921da}button.r{background:#d93025}button.o{background:#1f8a3b}
-input,select,textarea{font:inherit;padding:10px;border:1.5px solid #ddd0f5;border-radius:10px;width:100%}
-.top{background:#5921da;color:#fff;padding:14px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tw{overflow-x:auto;border-radius:14px}.top h1{font-size:20px;flex:1}
-.wrap{max-width:1100px;margin:20px auto;padding:0 16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
-.c{background:#fff;border-radius:14px;padding:14px}.c b{display:block;font-size:26px;color:#5921da}
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
-th,td{padding:10px 12px;text-align:left;font-size:14px;border-bottom:1px solid #eee}th{background:#ede4ff}
-.tag{padding:2px 9px;border-radius:10px;font-size:12px;font-weight:700}.ok{background:#c0f7d8;color:#1f8a3b}.bad{background:#fcd5d2;color:#d93025}
-.login{max-width:360px;margin:90px auto;background:#fff;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
-.err{color:#d93025;font-size:13px;min-height:16px}
-.modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}
-.box{background:#fff;border-radius:18px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
-.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;font-size:14px;gap:10px}
-.pos{color:#1f8a3b}.neg{color:#d93025}.sm{font-size:12px;color:#7c6a99}
-.logo{width:96px;height:96px;border-radius:50%;object-fit:cover;align-self:center}.top .logo{width:38px;height:38px}
+
+*{box-sizing:border-box;margin:0}
+:root{--bg:#09091b;--panel:#17182f;--panel2:#202044;--purple:#7657f6;--purple2:#a16cff;--cyan:#62d4f2;--muted:#9698b8;--line:rgba(185,183,255,.16);--white:#f7f7ff}
+body{font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 88% 8%,#29146c 0,#11102c 34%,#080817 78%);color:var(--white);min-height:100vh}
+button{font:inherit;border:0;border-radius:12px;padding:10px 15px;cursor:pointer;background:linear-gradient(135deg,#7657f6,#9b62f6);color:#fff;font-weight:650;box-shadow:0 7px 18px #5a39d533;transition:.2s}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button.g{background:#29294d;color:#dcd9ff;box-shadow:none;border:1px solid var(--line)}
+button.r{background:#b83b59;color:#fff;box-shadow:none}button.o{background:#168b68;color:#fff;box-shadow:none}
+input,select,textarea{font:inherit;padding:11px 13px;border:1px solid #39385f;border-radius:12px;width:100%;background:#11122a;color:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#9275ff;box-shadow:0 0 0 3px #7657f622}
+input::placeholder,textarea::placeholder{color:#77799c}
+#app{min-height:100vh}
+.top{display:flex;align-items:center;gap:12px;min-height:78px;padding:18px 28px 18px 302px;background:rgba(9,9,27,.58);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
+.top h1{font-size:19px;flex:1;letter-spacing:.2px}
+.top .logo{width:38px;height:38px;border-radius:12px;object-fit:cover}
+.top .sm{color:var(--muted)}
+.wrap{max-width:1600px;margin:0 auto;padding:28px 30px 44px 302px}
+.sidebar{position:fixed;z-index:8;inset:0 auto 0 0;width:270px;padding:28px 18px 20px;background:linear-gradient(180deg,#30247b 0%,#171735 48%,#080810 100%);border-right:1px solid #ffffff18;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 34px;font-size:20px;font-weight:800;letter-spacing:.2px}
+.brand img{width:46px;height:46px;border-radius:14px;object-fit:cover}
+.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:#aaa8d0;padding:10px 13px}
+.navbtn{display:flex;align-items:center;gap:13px;width:100%;text-align:left;margin:4px 0;padding:13px 14px;border-radius:13px;background:transparent;color:#d8d7f2;box-shadow:none;font-weight:550}
+.navbtn .ico{width:22px;text-align:center;font-size:17px;color:#c4baff}
+.navbtn.active{background:linear-gradient(100deg,#eeeaff,#d9d0ff);color:#21164d;box-shadow:0 8px 24px #05051055}
+.navbtn.active .ico{color:#5d3bd6}
+.navspacer{flex:1}
+.sidefoot{border-top:1px solid #ffffff25;padding-top:14px}
+.headrow{display:flex;align-items:center;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.welcome{flex:1;min-width:220px}
+.welcome h2{font-size:25px;font-weight:700;margin-bottom:5px}
+.welcome p,.muted{color:var(--muted);font-size:13px}
+.search{max-width:390px;position:relative;flex:1;min-width:190px}
+.search input{border-radius:14px;background:#161633;padding:13px 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.c{background:linear-gradient(145deg,rgba(34,34,69,.96),rgba(22,23,48,.96));border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 12px 35px #0002;min-width:0}
+.c b{display:block;font-size:27px;color:#fff;margin-top:9px;letter-spacing:.2px}
+.stat{display:flex;align-items:center;gap:13px;min-height:116px}
+.staticon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#6852e8;color:#fff;font-size:20px;flex:none}
+.staticon.cyan{background:#55c9e9;color:#082b44}.staticon.green{background:#159d83}.staticon.pink{background:#a14fe8}
+.statlabel{font-size:13px;color:#a7a7c5}.stat b{font-size:24px;margin-top:5px}
+.dashboardgrid{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(0,1.8fr);gap:20px;align-items:start}
+.leftstack,.rightstack{display:grid;gap:18px}
+.walletcard{background:linear-gradient(145deg,#24234b,#17172f);border:1px solid var(--line);border-radius:20px;padding:20px;overflow:hidden}
+.walletcard h3,.panel h3{font-size:18px;margin-bottom:16px}
+.balancehero{background:linear-gradient(130deg,#8d3cf2,#5d5fe8 55%,#35a9e5);border-radius:17px;padding:20px;margin:12px 0 16px;box-shadow:0 12px 28px #5835cf44}
+.balancehero small{color:#eee5ff}.balancehero strong{display:block;font-size:28px;margin-top:5px}
+.balancefoot{display:flex;justify-content:space-between;gap:10px;color:#e8e6ff;font-size:12px}
+.panel{background:rgba(27,28,57,.92);border:1px solid #aaa2e055;border-radius:19px;padding:21px;box-shadow:0 12px 35px #0002;min-width:0}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border-radius:11px;padding:10px 15px}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:#17182f;min-width:650px}
+th,td{padding:14px 13px;text-align:left;font-size:13px;border-bottom:1px solid #ffffff12;white-space:nowrap}
+th{background:#29264e;color:#e8e4ff;font-weight:700}
+td{color:#d7d7ed}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#ffffff06}
+.tag{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}.ok{background:#164d42;color:#74e8bd}.bad{background:#542438;color:#ff9eae}
+.login{max-width:390px;margin:9vh auto;background:linear-gradient(145deg,#24234b,#15152e);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:13px;box-shadow:0 25px 70px #0007}
+.login h2{text-align:center}.login .logo{width:86px;height:86px;border-radius:22px;object-fit:cover;align-self:center}
+.err{color:#ff8d9e;font-size:13px;min-height:16px}
+.modal{position:fixed;inset:0;background:#050510c9;display:none;align-items:center;justify-content:center;padding:16px;z-index:20;backdrop-filter:blur(7px)}.modal.on{display:flex}
+.box{background:#1b1b39;border:1px solid #aaa2e055;color:#fff;border-radius:20px;padding:22px;max-width:600px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 80px #0009}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff18;font-size:13px;gap:10px}
+.pos{color:#61dec0}.neg{color:#ff9aa9}.sm{font-size:12px;color:#a4a3c2}
+.logo{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.chartbox{height:255px;display:flex;align-items:end;gap:clamp(8px,2vw,20px);padding:22px 8px 4px;border-bottom:1px solid #ffffff20;background:repeating-linear-gradient(to bottom,transparent 0,transparent 49px,#ffffff10 50px)}
+.chartcol{flex:1;display:flex;align-items:end;justify-content:center;gap:5px;height:100%;position:relative}
+.bar{width:10px;max-width:35%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#8d6bff,#5946d6);min-height:5px}
+.bar.alt{background:linear-gradient(180deg,#71dff5,#3b9dc7)}
+.chartlabels{display:flex;justify-content:space-around;color:#9293b3;font-size:11px;padding-top:9px}
+.legend{display:flex;gap:16px;color:#c8c7e1;font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#8d6bff}.dot.cyan{background:#65d7ef}
+.activity{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff14}.activity:last-child{border:0}
+.activityicon{width:40px;height:40px;border-radius:12px;background:#252b5d;color:#6bd8f1;display:grid;place-items:center;font-size:18px;flex:none}
+.activitymain{flex:1;min-width:0}.activitymain b{font-size:13px}.activitymain small{display:block;color:var(--muted);margin-top:4px}
+.mobilemenu{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboardgrid{grid-template-columns:1fr}.top{padding-left:290px}.wrap{padding-left:290px}}
+@media(max-width:720px){.sidebar{width:76px;padding:18px 9px}.brand{justify-content:center;padding:0 0 25px}.brand span,.navlabel,.navbtn .navtext,.sidefoot .navtext{display:none}.brand img{width:43px;height:43px}.navbtn{justify-content:center;padding:13px 5px}.navbtn .ico{font-size:20px}.top{padding:13px 14px 13px 90px;min-height:68px}.top h1{font-size:15px}.top .logo{display:none}.top button{padding:8px 10px;font-size:12px}.wrap{padding:20px 14px 30px 90px}.welcome h2{font-size:21px}.headrow{gap:12px}.search{max-width:none;flex-basis:100%}.cards{gap:10px}.c{padding:14px}.stat{gap:9px;min-height:100px}.staticon{width:36px;height:36px}.stat b{font-size:19px}.walletcard,.panel{padding:16px}.balancehero strong{font-size:24px}}
+@media(max-width:430px){.cards{grid-template-columns:1fr 1fr}.statlabel{font-size:11px}.stat b{font-size:17px}.wrap{padding-right:10px}.welcome p{font-size:12px}}
+
 </style></head><body>
 <div id="app"></div><div class="modal" id="m"><div class="box" id="mb"></div></div>
 <script>
@@ -67,12 +129,28 @@ async function load(){try{[U,Q,N]=await Promise.all([api('/rest/v1/app_users?sel
 const bal=u=>{const d=u.data||{};if(Array.isArray(d.ac))return d.ac.reduce((a,x)=>a+(x.bal||0),0);return d.w?Object.values(d.w).reduce((a,b)=>a+b,0):0};
 const dt=t=>t?new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
 const nameOf=p=>{const u=U.find(x=>x.phone===p);return u?u.name:''};
+
 function view(){const pend=Q.filter(q=>!q.done);
+ const total=U.reduce((a,u)=>a+bal(u),0),locked=U.filter(u=>u.blocked).length;
+ const allTx=U.flatMap(u=>(u.data&&Array.isArray(u.data.tx)?u.data.tx:[]).map(t=>({...t,phone:u.phone,name:u.name})));
+ const recent=allTx.sort((a,b)=>(Number(b.ts)||0)-(Number(a.ts)||0)).slice(0,5);
  let m='';
- if(tab==='users')m='<div class="tw"><table><tr><th>Name</th><th>Mobile</th><th>Balance</th><th>Status</th><th>Registered</th><th></th></tr>'+(U.length?U.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.phone)+'</td><td>৳ '+fmt(bal(u))+'</td><td><span class="tag '+(u.blocked?'bad':'ok')+'">'+(u.blocked?'Locked':'Active')+'</span></td><td>'+dt(u.created_at)+'</td><td><button class="g" onclick="detail(\''+esc(u.phone)+'\')">Open</button></td></tr>').join(''):'<tr><td colspan="6">No users yet.</td></tr>')+'</table></div>';
- if(tab==='req')m='<div class="tw"><table><tr><th>Mobile</th><th>Name</th><th>Requested</th><th>Status</th><th></th></tr>'+(Q.length?Q.map(q=>'<tr><td>'+esc(q.phone)+'</td><td>'+esc(nameOf(q.phone))+'</td><td>'+dt(q.created_at)+'</td><td>'+(q.done?'<span class="tag ok">Done</span>':'<span class="tag bad">Pending</span>')+'</td><td>'+(q.done?'':'<button onclick="setPin(\''+esc(q.phone)+'\','+q.id+')">Reset PIN</button>')+'</td></tr>').join(''):'<tr><td colspan="5">No requests.</td></tr>')+'</table></div>';
- if(tab==='not')m='<div class="c" style="margin-bottom:14px"><b style="font-size:16px;margin-bottom:8px">New notice (shown in the app bell)</b><input id="nt" placeholder="Title" maxlength="80" style="margin-bottom:8px"><textarea id="nb" rows="2" placeholder="Message" maxlength="300" style="margin-bottom:8px"></textarea><button onclick="addNotice()">Send notice</button></div><div class="tw"><table><tr><th>Title</th><th>Message</th><th>Date</th><th></th></tr>'+(N.length?N.map(n=>'<tr><td>'+esc(n.title)+'</td><td>'+esc(n.body)+'</td><td>'+dt(n.created_at)+'</td><td><button class="r" onclick="delNotice('+n.id+')">Delete</button></td></tr>').join(''):'<tr><td colspan="4">No notices.</td></tr>')+'</table></div>';
- $('#app').innerHTML='<div class="top"><img class="logo" src="logo.png" alt=""><h1>BD Smart Pay Admin</h1><button class="g" onclick="load()">Refresh</button><button class="g" onclick="out()">Sign out</button></div><div class="wrap"><div class="cards"><div class="c">Users<b>'+U.length+'</b></div><div class="c">Locked accounts<b>'+U.filter(u=>u.blocked).length+'</b></div><div class="c">PIN requests pending<b>'+pend.length+'</b></div><div class="c">Total demo balance<b>৳ '+fmt(U.reduce((a,u)=>a+bal(u),0))+'</b></div></div><div class="tabs"><button class="'+(tab==='users'?'':'g')+'" onclick="tab=\'users\';view()">Users</button><button class="'+(tab==='req'?'':'g')+'" onclick="tab=\'req\';view()">PIN requests ('+pend.length+')</button><button class="'+(tab==='not'?'':'g')+'" onclick="tab=\'not\';view()">Notices</button></div>'+'<p class="sm" style="margin-bottom:10px">Last updated: '+(LAST?LAST.toLocaleTimeString():'-')+' · Admin check: '+(ADM===true?'<b style="color:#1f8a3b">OK, you are an admin</b>':ADM===false?'<b style="color:#d93025">NOT recognised as admin. The email in the admins table does not match your login email, so lists show empty.</b>':'unknown')+'</p>'+m+'<p class="sm" style="margin-top:12px">All money in this app is demo money. Balances are not real.</p></div>'}
+ if(tab==='users')m='<div class="panel"><div class="panelhead"><div><h3>User Management</h3><p class="muted">Manage registered wallet accounts and their status</p></div><span class="tag ok">'+U.length+' users</span></div><div class="tw"><table><tr><th>Name</th><th>Mobile</th><th>Balance</th><th>Status</th><th>Registered</th><th>Action</th></tr>'+(U.length?U.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.phone)+'</td><td>৳ '+fmt(bal(u))+'</td><td><span class="tag '+(u.blocked?'bad':'ok')+'">'+(u.blocked?'Locked':'Active')+'</span></td><td>'+dt(u.created_at)+'</td><td><button class="g" onclick="detail(\''+esc(u.phone)+'\')">View details</button></td></tr>').join(''):'<tr><td colspan="6">No users yet.</td></tr>')+'</table></div></div>';
+ if(tab==='req')m='<div class="panel"><div class="panelhead"><div><h3>PIN Requests</h3><p class="muted">Review user PIN reset requests</p></div><span class="tag '+(pend.length?'bad':'ok')+'">'+pend.length+' pending</span></div><div class="tw"><table><tr><th>Mobile</th><th>Name</th><th>Requested</th><th>Status</th><th>Action</th></tr>'+(Q.length?Q.map(q=>'<tr><td>'+esc(q.phone)+'</td><td>'+esc(nameOf(q.phone))+'</td><td>'+dt(q.created_at)+'</td><td>'+(q.done?'<span class="tag ok">Done</span>':'<span class="tag bad">Pending</span>')+'</td><td>'+(q.done?'<span class="muted">Completed</span>':'<button onclick="setPin(\''+esc(q.phone)+'\','+q.id+')">Reset PIN</button>')+'</td></tr>').join(''):'<tr><td colspan="5">No requests.</td></tr>')+'</table></div></div>';
+ if(tab==='not')m='<div class="panel" style="margin-bottom:18px"><h3>Create New Notice</h3><p class="muted" style="margin:-8px 0 14px">This message will appear in the app notification bell</p><input id="nt" placeholder="Notice title" maxlength="80" style="margin-bottom:10px"><textarea id="nb" rows="3" placeholder="Write your message..." maxlength="300" style="margin-bottom:12px"></textarea><button onclick="addNotice()">＋ Publish notice</button></div><div class="panel"><div class="panelhead"><h3>Published Notices</h3><span class="muted">'+N.length+' notices</span></div><div class="tw"><table><tr><th>Title</th><th>Message</th><th>Date</th><th>Action</th></tr>'+(N.length?N.map(n=>'<tr><td><b>'+esc(n.title)+'</b></td><td>'+esc(n.body)+'</td><td>'+dt(n.created_at)+'</td><td><button class="r" onclick="delNotice('+n.id+')">Delete</button></td></tr>').join(''):'<tr><td colspan="4">No notices.</td></tr>')+'</table></div></div>';
+ const bars=Array.from({length:8},(_,i)=>{const h1=24+((i*17+U.length*9)%58),h2=18+((i*23+Q.length*11)%48);return '<div class="chartcol"><div class="bar alt" style="height:'+h2+'%"></div><div class="bar" style="height:'+h1+'%"></div></div>'}).join('');
+ const activity=recent.length?recent.map(t=>'<div class="activity"><div class="activityicon">'+(t.i?'↓':'↗')+'</div><div class="activitymain"><b>'+esc(t.n||'Wallet transaction')+'</b><small>'+esc(t.name||t.phone||'User')+' · '+dt(t.ts)+'</small></div><b class="'+(t.i?'pos':'neg')+'">'+(t.i?'+':'−')+'৳ '+fmt(t.a)+'</b></div>').join(''):'<p class="muted">No transaction history available yet.</p>';
+ $('#app').innerHTML='<aside class="sidebar"><div class="brand"><img src="logo.png" alt="BD Smart Pay"><span>BD Smart Pay</span></div><div class="navlabel">Workspace</div><button class="navbtn '+(tab==='users'?'active':'')+'" onclick="tab=\'users\';view()"><span class="ico">▦</span><span class="navtext">Dashboard & Users</span></button><button class="navbtn '+(tab==='req'?'active':'')+'" onclick="tab=\'req\';view()"><span class="ico">♧</span><span class="navtext">PIN Requests '+(pend.length?'('+pend.length+')':'')+'</span></button><button class="navbtn '+(tab==='not'?'active':'')+'" onclick="tab=\'not\';view()"><span class="ico">▤</span><span class="navtext">Notices</span></button><div class="navspacer"></div><div class="sidefoot"><div class="navlabel">Account</div><button class="navbtn" onclick="load()"><span class="ico">⟳</span><span class="navtext">Refresh Data</span></button><button class="navbtn" onclick="out()"><span class="ico">⇥</span><span class="navtext">Log Out</span></button></div></aside>'+
+ '<div class="top"><img class="logo" src="logo.png" alt=""><h1>BD Smart Pay Admin</h1><span class="sm">Admin workspace</span><button class="g" onclick="load()">↻ Refresh</button><button class="g" onclick="out()">Sign out</button></div>'+
+ '<div class="wrap"><div class="headrow"><div class="welcome"><h2>Welcome Back, Admin!</h2><p>Here’s what’s happening with your wallet today.</p></div><div class="search"><input id="adminSearch" placeholder="Search users by name or mobile..." oninput="filterAdminUsers(this.value)"></div></div>'+
+ '<div class="cards"><div class="c stat"><div class="staticon">♙</div><div><div class="statlabel">Total Users</div><b>'+U.length+'</b></div></div><div class="c stat"><div class="staticon pink">▣</div><div><div class="statlabel">Locked Accounts</div><b>'+locked+'</b></div></div><div class="c stat"><div class="staticon cyan">♧</div><div><div class="statlabel">PIN Requests Pending</div><b>'+pend.length+'</b></div></div><div class="c stat"><div class="staticon green">৳</div><div><div class="statlabel">Total Demo Balance</div><b style="font-size:20px">৳ '+fmt(total)+'</b></div></div></div>'+
+ '<div class="dashboardgrid"><div class="leftstack"><div class="walletcard"><h3>Wallet Overview</h3><div class="muted">Total demo wallet balance</div><div class="balancehero"><small>Current Total Balance</small><strong>৳ '+fmt(total)+'</strong><div class="balancefoot"><span>'+U.length+' registered users</span><span>DEMO WALLET</span></div></div><p class="muted">All balances are demo money and are not real funds.</p></div><div class="walletcard"><div class="panelhead"><h3 style="margin:0">Account Summary</h3><span class="tag ok">Live data</span></div><div class="row"><span>Active accounts</span><b class="pos">'+(U.length-locked)+'</b></div><div class="row"><span>Locked accounts</span><b class="neg">'+locked+'</b></div><div class="row"><span>Pending PIN requests</span><b>'+pend.length+'</b></div><div class="row"><span>Published notices</span><b>'+N.length+'</b></div></div></div>'+
+ '<div class="rightstack"><div class="panel"><div class="panelhead"><div><h3>Wallet Activity Overview</h3><p class="muted">Visual overview of the admin workspace</p></div><div class="legend"><span><i class="dot"></i>Users</span><span><i class="dot cyan"></i>Requests</span></div></div><div class="chartbox">'+bars+'</div><div class="chartlabels"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></div><p class="sm" style="margin-top:12px">Decorative activity visualization. Actual totals are shown in the cards above.</p></div><div class="panel"><div class="panelhead"><h3>Recent Transactions</h3><span class="muted">Latest records</span></div>'+activity+'</div></div></div>'+
+ '<div class="tabs" style="margin-top:22px"><button class="'+(tab==='users'?'':'g')+'" onclick="tab=\'users\';view()">Users</button><button class="'+(tab==='req'?'':'g')+'" onclick="tab=\'req\';view()">PIN Requests ('+pend.length+')</button><button class="'+(tab==='not'?'':'g')+'" onclick="tab=\'not\';view()">Notices</button></div>'+m+
+ '<p class="sm" style="margin-top:16px">Last updated: '+(LAST?LAST.toLocaleTimeString():'-')+' · Admin check: '+(ADM===true?'<b style="color:#61dec0">OK, you are an admin</b>':ADM===false?'<b style="color:#ff9eae">Not recognised as admin. Check the admins table email.</b>':'unknown')+'</p></div>';
+}
+function filterAdminUsers(q){const rows=document.querySelectorAll('table tr');const term=String(q||'').toLowerCase();rows.forEach((r,i)=>{if(i===0)return;r.style.display=r.innerText.toLowerCase().includes(term)?'':'none'})}
+
 function modal(h){$('#mb').innerHTML=h;$('#m').classList.add('on')}
 function closeM(){$('#m').classList.remove('on')}
 $('#m').onclick=e=>{if(e.target.id==='m')closeM()};
