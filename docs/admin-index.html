@@ -49,6 +49,38 @@ th,td{padding:13px 12px;text-align:left;font-size:13px;border-bottom:1px solid #
 @media(max-width:430px){.cards{gap:9px}.statlabel{font-size:10px}.stat b{font-size:16px}.grid2{grid-template-columns:1fr}}
 @media print{.sidebar,.top,.tabs,.actions,button{display:none!important}.wrap{padding:0!important;max-width:none}.panel,.c,.walletcard{background:white!important;color:black!important;box-shadow:none!important;border:1px solid #ddd!important}body{background:white!important;color:black!important}table{background:white!important}td{color:black!important}}
 
+
+/* Full dark theme */
+body.dark{--bg:#09091b;--panel:#17182f;--panel2:#222044;--purple:#7657f6;--purple2:#a16cff;--cyan:#62d4f2;--muted:#aaa8c8;--line:rgba(185,183,255,.16);--white:#f7f7ff;background:#09091b;color:#f7f7ff;color-scheme:dark}
+body.dark .top{background:linear-gradient(100deg,#24105d,#48208e);color:#fff;border-color:#ffffff18}
+body.dark .sidebar{background:linear-gradient(180deg,#21104f 0%,#17102f 70%,#0d0b1d 100%);border-color:#ffffff18}
+body.dark .navbtn{color:#d8d7f2}body.dark .navlabel{color:#aaa0d8}
+body.dark .navbtn.active{background:linear-gradient(100deg,#7657f6,#9b62f6);color:#fff}
+body.dark .navbtn.active .ico{color:#fff}
+body.dark .c,body.dark .panel,body.dark .walletcard{background:linear-gradient(145deg,#222044,#17172f);border-color:var(--line);box-shadow:0 12px 35px #0004;color:#f7f7ff}
+body.dark .panel h3,body.dark .walletcard h3{color:#d9ccff}
+body.dark .welcome h2,body.dark .top h1{color:#fff}
+body.dark .muted,body.dark .welcome p,body.dark .statlabel,body.dark .sm,body.dark .field label{color:#aaa8c8}
+body.dark input,body.dark select,body.dark textarea{background:#11112a;color:#f7f7ff;border-color:#39385f}
+body.dark .search input{background:#17172f;color:#fff}
+body.dark button.g{background:#29264e;color:#e8e4ff;border-color:#4b447b}
+body.dark table{background:#17182f}
+body.dark th{background:linear-gradient(90deg,#3b1687,#6840b5);color:#fff}
+body.dark td{color:#eeeaff;border-color:#ffffff14}
+body.dark tr:hover td{background:#ffffff0b}
+body.dark .tw{border-color:var(--line)}
+body.dark .login{background:linear-gradient(145deg,#24234b,#15152e);border-color:var(--line);color:#fff}
+body.dark .box{background:#1b1b39;border-color:#51477d;color:#fff}
+body.dark .row{border-color:#ffffff18}
+body.dark .notice{background:#222044;border-color:var(--line)}
+body.dark .activity{border-color:#ffffff18}
+body.dark .activityicon{background:#30265e;color:#d9ccff}
+body.dark .balancehero{background:linear-gradient(130deg,#7130c7,#4d50c9 55%,#237da9)}
+body.dark .chartbox{border-color:#ffffff20;background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#ffffff10 44px)}
+body.dark .tag.ok{background:#164d42;color:#74e8bd}
+body.dark .tag.bad{background:#542438;color:#ff9eae}
+body.dark .tag.info{background:#253c68;color:#9cc9ff}
+
 </style></head><body>
 <div id="app"></div><div class="modal" id="m"><div class="box" id="mb"></div></div>
 <script>
@@ -171,7 +203,7 @@ function view(){
  '<p class="sm" style="margin-top:16px">All money in this app is demo money. Balances are not real. · Admin check: '+(ADM===true?'<b class="pos">Verified</b>':'<b class="neg">Check admin access</b>')+'</p></div>';
 }
 function filterAdminUsers(q){const term=String(q||'').toLowerCase();document.querySelectorAll('table tr').forEach((r,i)=>{if(i===0)return;r.style.display=r.innerText.toLowerCase().includes(term)?'':'none'})}
-function toggleTheme(){document.body.classList.toggle('light');try{localStorage.setItem('bdsp_theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}}
+function toggleTheme(){const dark=document.body.classList.toggle('dark');try{localStorage.setItem('bdsp_theme',dark?'dark':'light')}catch(e){}view()}
 function toggleLanguage(){LANG=LANG==='en'?'bn':'en';view()}
 async function walletAdjust(phone){
  if(!canManageWallet())return alert('Your admin role cannot adjust wallet balances.');
@@ -225,7 +257,7 @@ async function setPin(p,rid){const n=prompt('Enter a new 4-digit PIN for '+p+' (
 async function delUser(p){if(!confirm('Delete the account '+p+' and all its data? This cannot be undone.'))return;try{await api('/rest/v1/app_users?phone=eq.'+ph(p),{method:'DELETE',headers:{Prefer:'return=minimal'}});closeM();await load()}catch(e){alert('Failed: '+e.message)}}
 async function addNotice(){const t=$('#nt').value.trim(),b=$('#nb').value.trim();if(!t)return alert('Enter a title.');try{await api('/rest/v1/notices',{method:'POST',body:JSON.stringify({title:t,body:b}),headers:{Prefer:'return=minimal'}});await load()}catch(e){alert('Failed: '+e.message)}}
 async function delNotice(id){if(!confirm('Delete this notice?'))return;try{await api('/rest/v1/notices?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});await load()}catch(e){alert('Failed: '+e.message)}}
-try{if(localStorage.getItem('bdsp_theme')==='light')document.body.classList.add('light')}catch(e){}
+try{if(localStorage.getItem('bdsp_theme')==='dark')document.body.classList.add('dark')}catch(e){}
 const HP=new URLSearchParams(location.hash.slice(1));
 if(HP.get('type')==='recovery'&&HP.get('access_token')){const tk=HP.get('access_token');history.replaceState(null,'',location.pathname);newPw(tk)}
 else if(HP.get('error_description')){history.replaceState(null,'',location.pathname);login(HP.get('error_description'))}
